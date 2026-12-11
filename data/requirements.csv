@@ -1,0 +1,10 @@
+requirement
+User can login using email
+User can login using OTP
+User can reset password
+User receives email notifications
+Admin can manage users
+User can make online payments
+User can view transaction history
+User receives SMS notifications
+User can pay using cards and UPI

@@ -15,7 +15,7 @@ class ChangeImpactPredictor:
 
         print("Model Loaded Successfully!")
 
-        # Sample artifact mapping
+        # Artifact Mapping
 
         self.artifact_map = {
 
@@ -39,27 +39,26 @@ class ChangeImpactPredictor:
             "password": [
                 "Password Reset Module",
                 "Email Service"
+            ],
+
+            "sms": [
+                "Notification Service",
+                "Messaging Gateway",
+                "Notification Test Cases"
+            ],
+
+            "upi": [
+                "UPI Gateway",
+                "Payment Service",
+                "UPI Test Cases"
             ]
         }
 
-        # Repository of requirements
+        # Load requirements from CSV
 
-        self.requirements_repository = [
-
-            "User can login using email",
-
-            "User can login using OTP",
-
-            "User can reset password",
-
-            "User receives email notifications",
-
-            "Admin can manage users",
-
-            "User can make online payments",
-
-            "User can view transaction history"
-        ]
+        self.requirements_repository = pd.read_csv(
+            "data/requirements.csv"
+        )["requirement"].tolist()
 
     def calculate_similarity(
             self,
@@ -91,7 +90,7 @@ class ChangeImpactPredictor:
     ):
 
         impact_score = (
-                1 - similarity
+            1 - similarity
         ) * 100
 
         return round(
@@ -155,16 +154,16 @@ class ChangeImpactPredictor:
             repo_embeddings
         )[0]
 
-        related = []
+        related_requirements = []
 
-        for req, score in zip(
+        for requirement, score in zip(
                 self.requirements_repository,
                 similarities
         ):
 
-            related.append(
+            related_requirements.append(
                 (
-                    req,
+                    requirement,
                     round(
                         float(score),
                         4
@@ -172,12 +171,12 @@ class ChangeImpactPredictor:
                 )
             )
 
-        related.sort(
+        related_requirements.sort(
             key=lambda x: x[1],
             reverse=True
         )
 
-        return related[:top_k]
+        return related_requirements[:top_k]
 
     def calculate_risk_level(
             self,
@@ -337,10 +336,8 @@ if __name__ == "__main__":
 
     for key, value in report.items():
 
-        print(
-            f"{key}: {value}"
-        )
-
+        print(f"{key}:")
+        print(value)
         print()
 
     predictor.save_report(
