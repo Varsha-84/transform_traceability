@@ -1,5 +1,5 @@
 Old Requirement,New Requirement,Similarity,Impact Score,Severity,Risk Level,Affected Artifacts,Related Requirements,Explanation
-User can login using email,User can login using email and OTP,0.8589,14.11,LOW,LOW,"OTP Service, User Database, Login Test Cases, Authentication Module","[('User can login using OTP', 0.8883), ('User can login using email', 0.8589), ('User can reset password', 0.507)]","
+User can login using email,User can login using email and OTP,0.8589,14.11,LOW,LOW,"OTP Service, Login Test Cases, Authentication Module, User Database","[('User can login using OTP', 0.8883), ('User can login using email', 0.8589), ('User can reset password', 0.507)]","
 The requirement change may affect
 4 software artifacts.
 
@@ -7,5 +7,5 @@ Risk Level:
 LOW
 
 Affected Components:
-OTP Service, User Database, Login Test Cases, Authentication Module
+OTP Service, Login Test Cases, Authentication Module, User Database
 "
