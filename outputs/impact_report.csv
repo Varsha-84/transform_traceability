@@ -1,11 +1,7 @@
-Old Requirement,New Requirement,Similarity,Impact Score,Severity,Risk Level,Affected Artifacts,Related Requirements,Explanation
-User can login using email,User can login using email and OTP,0.8589,14.11,LOW,LOW,"OTP Service, Login Test Cases, User Database, Authentication Module","[('User can login using OTP', 0.8883), ('User can login using email', 0.8589), ('User can reset password', 0.507)]","
-The requirement change may affect
-4 software artifacts.
-
-Risk Level:
-LOW
-
-Affected Components:
-OTP Service, Login Test Cases, User Database, Authentication Module
-"
+Old Requirement,New Requirement,Similarity,Impact Score,Severity,Risk Level,Affected Artifacts
+User Login,User Login with OTP,0.86,14.11,LOW,LOW,"Authentication Module"
+Password Reset,Password Reset with OTP,0.78,22.09,LOW,LOW,"Password Reset Module"
+Online Payment,Payment Gateway Integration,0.48,51.92,MEDIUM,MEDIUM,"Payment Gateway"
+UPI Payment,UPI and Wallet Payment,0.70,30.60,MEDIUM,MEDIUM,"UPI Gateway"
+Email Notifications,SMS Notifications,0.72,27.62,LOW,LOW,"Notification Service"
+Order Tracking,Order Cancellation System,0.29,70.20,HIGH,HIGH,"Order Service"

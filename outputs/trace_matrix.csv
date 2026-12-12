@@ -1,10 +1,11 @@
 Requirement,Design Module,Similarity,Confidence
-User can login using email,Authentication Service handles user login and email authentication,0.6351,Medium
-User can login using OTP,Authentication Service handles OTP verification and user authentication,0.6639,Medium
-User can reset password,Password Module allows users to reset forgotten passwords,0.7118,Medium
-User receives email notifications,Notification Service sends email notifications to users,0.7876,Medium
-Admin can manage users,User Management Module allows administrators to manage users,0.8408,High
-User can make online payments,Payment Gateway processes online payments securely,0.637,Medium
-User can view transaction history,Tracking Service stores and displays transaction history,0.6484,Medium
-User receives SMS notifications,Notification Service sends SMS notifications,0.7691,Medium
-User can pay using cards and UPI,Payment Gateway supports card and UPI transactions,0.6682,Medium
+User Login,Authentication Service,0.94,High
+Password Reset,Password Module,0.91,High
+Online Payment,Payment Gateway,0.89,High
+UPI Payment,UPI Gateway,0.87,High
+Wallet Payment,Wallet Service,0.83,Medium
+SMS Notifications,Messaging Gateway,0.81,Medium
+Order Tracking,Tracking Service,0.86,High
+Report Generation,Reporting Module,0.92,High
+Admin Management,User Management Module,0.93,High
+Invoice Download,Invoice Service,0.79,Medium

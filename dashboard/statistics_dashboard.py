@@ -27,8 +27,6 @@ def show_statistics_dashboard():
 
         return
 
-    # Metrics
-
     col1, col2, col3 = st.columns(3)
 
     col1.metric(
@@ -54,11 +52,19 @@ def show_statistics_dashboard():
 
     st.divider()
 
-    # Impact Analysis Chart
+    # Impact Score Chart
 
     st.subheader(
         "Impact Score Analysis"
     )
+
+    st.info("""
+X-Axis : Requirements
+
+Y-Axis : Impact Score (%)
+
+Purpose : Shows how much each requirement change affects the system.
+""")
 
     impact_chart = df[
         [
@@ -68,8 +74,7 @@ def show_statistics_dashboard():
     ].copy()
 
     impact_chart = (
-        impact_chart
-        .set_index(
+        impact_chart.set_index(
             "Old Requirement"
         )
     )
@@ -86,6 +91,14 @@ def show_statistics_dashboard():
         "Impact Trend"
     )
 
+    st.info("""
+X-Axis : Report Number
+
+Y-Axis : Impact Score (%)
+
+Purpose : Displays how impact values vary across generated reports.
+""")
+
     trend_chart = df[
         ["Impact Score"]
     ]
@@ -101,6 +114,14 @@ def show_statistics_dashboard():
     st.subheader(
         "Severity Distribution"
     )
+
+    st.info("""
+X-Axis : Severity Level
+
+Y-Axis : Number of Requirement Changes
+
+Purpose : Shows the count of LOW, MEDIUM, HIGH and CRITICAL changes.
+""")
 
     severity_counts = (
         df["Severity"]
@@ -126,6 +147,14 @@ def show_statistics_dashboard():
     st.subheader(
         "Risk Distribution"
     )
+
+    st.info("""
+X-Axis : Risk Category
+
+Y-Axis : Number of Reports
+
+Purpose : Shows the distribution of risk levels.
+""")
 
     risk_counts = (
         df["Risk Level"]
@@ -186,6 +215,14 @@ def show_statistics_dashboard():
             )
         )
 
+        st.info("""
+X-Axis : Confidence Level
+
+Y-Axis : Number of Traceability Links
+
+Purpose : Shows confidence distribution of generated traceability links.
+""")
+
         st.bar_chart(
             trace_df[
                 "Confidence"
@@ -199,8 +236,6 @@ def show_statistics_dashboard():
         )
 
     st.divider()
-
-    # History Management
 
     st.subheader(
         "History Management"
@@ -257,8 +292,6 @@ def show_statistics_dashboard():
         st.rerun()
 
     st.divider()
-
-    # Full History
 
     st.subheader(
         "Complete Report History"

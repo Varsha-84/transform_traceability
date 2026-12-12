@@ -15,8 +15,6 @@ class ChangeImpactPredictor:
 
         print("Model Loaded Successfully!")
 
-        # Artifact Mapping
-
         self.artifact_map = {
 
             "login": [
@@ -36,6 +34,12 @@ class ChangeImpactPredictor:
                 "Payment Test Cases"
             ],
 
+            "payments": [
+                "Payment Gateway",
+                "Billing Service",
+                "Payment Test Cases"
+            ],
+
             "password": [
                 "Password Reset Module",
                 "Email Service"
@@ -47,14 +51,100 @@ class ChangeImpactPredictor:
                 "Notification Test Cases"
             ],
 
+            "email": [
+                "Email Service",
+                "Notification Module"
+            ],
+
             "upi": [
                 "UPI Gateway",
                 "Payment Service",
                 "UPI Test Cases"
+            ],
+
+            "wallet": [
+                "Wallet Service",
+                "Wallet Test Cases"
+            ],
+
+            "notification": [
+                "Notification Service",
+                "Messaging Gateway"
+            ],
+
+            "admin": [
+                "Admin Management Module",
+                "Role Management Service",
+                "Admin Test Cases"
+            ],
+
+            "user": [
+                "User Management Module",
+                "User Database"
+            ],
+
+            "account": [
+                "Account Service",
+                "User Profile Module"
+            ],
+
+            "accounts": [
+                "Account Service",
+                "User Profile Module"
+            ],
+
+            "permission": [
+                "Access Control Module",
+                "Authorization Service",
+                "Security Test Cases"
+            ],
+
+            "permissions": [
+                "Access Control Module",
+                "Authorization Service",
+                "Security Test Cases"
+            ],
+
+            "role": [
+                "Role Management Service",
+                "Admin Portal"
+            ],
+
+            "roles": [
+                "Role Management Service",
+                "Admin Portal"
+            ],
+
+            "order": [
+                "Order Service",
+                "Inventory Service",
+                "Order Test Cases"
+            ],
+
+            "orders": [
+                "Order Service",
+                "Inventory Service",
+                "Order Test Cases"
+            ],
+
+            "report": [
+                "Reporting Module",
+                "Analytics Service",
+                "Report Test Cases"
+            ],
+
+            "invoice": [
+                "Invoice Service",
+                "Billing Module",
+                "Invoice Test Cases"
+            ],
+
+            "tracking": [
+                "Tracking Service",
+                "GPS Tracking Module",
+                "Tracking Test Cases"
             ]
         }
-
-        # Load requirements from CSV
 
         self.requirements_repository = pd.read_csv(
             "data/requirements.csv"
@@ -318,11 +408,11 @@ if __name__ == "__main__":
     predictor = ChangeImpactPredictor()
 
     old_requirement = (
-        "User can login using email"
+        "User can view orders"
     )
 
     new_requirement = (
-        "User can login using email and OTP"
+        "Admin can manage user accounts, permissions, roles and orders"
     )
 
     report = predictor.generate_report(
