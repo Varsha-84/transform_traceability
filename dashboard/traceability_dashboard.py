@@ -7,55 +7,32 @@ def show_traceability_dashboard():
     st.title("🔗 Requirement Traceability Dashboard")
 
     st.markdown("""
-    This dashboard shows the relationship between
-    software requirements, design modules,
-    and test cases.
+    This dashboard displays automatically generated
+    requirement traceability links using a Transformer model.
     """)
 
     st.success(
-        "Traceability Visualization Module"
+        "Transformer-Based Traceability Engine Active"
     )
 
     st.divider()
 
+    try:
+
+        traceability_data = pd.read_csv(
+            "outputs/trace_matrix.csv"
+        )
+
+    except Exception:
+
+        st.error(
+            "Traceability matrix not found. Run traceability_model.py first."
+        )
+
+        return
+
     st.subheader(
         "Requirement Traceability Matrix"
-    )
-
-    traceability_data = pd.DataFrame(
-        {
-            "Requirement": [
-                "User Login",
-                "Password Reset",
-                "Online Payment",
-                "Email Notification",
-                "Shipment Tracking"
-            ],
-
-            "Design Module": [
-                "Authentication Service",
-                "Password Module",
-                "Payment Gateway",
-                "Notification Service",
-                "Tracking Service"
-            ],
-
-            "Test Case": [
-                "TC_LOGIN_01",
-                "TC_RESET_02",
-                "TC_PAY_03",
-                "TC_NOTIFY_04",
-                "TC_TRACK_05"
-            ],
-
-            "Trace Status": [
-                "Linked",
-                "Linked",
-                "Linked",
-                "Linked",
-                "Linked"
-            ]
-        }
     )
 
     st.dataframe(
@@ -69,18 +46,23 @@ def show_traceability_dashboard():
         "Traceability Coverage"
     )
 
+    total_requirements = len(
+        traceability_data
+    )
+
+    total_modules = traceability_data[
+        "Design Module"
+    ].nunique()
+
     coverage_data = pd.DataFrame(
         {
             "Category": [
                 "Requirements",
-                "Modules",
-                "Test Cases"
+                "Design Modules"
             ],
-
             "Count": [
-                5,
-                5,
-                5
+                total_requirements,
+                total_modules
             ]
         }
     )
@@ -99,19 +81,14 @@ def show_traceability_dashboard():
 
     mapping_df = pd.DataFrame(
         {
-            "Requirement": [
-                "Login",
-                "Payment",
-                "Notification",
-                "Tracking"
-            ],
-
-            "Modules Linked": [
-                1,
-                1,
-                1,
-                1
-            ]
+            "Requirement":
+                traceability_data[
+                    "Requirement"
+                ],
+            "Similarity":
+                traceability_data[
+                    "Similarity"
+                ]
         }
     )
 
@@ -124,35 +101,86 @@ def show_traceability_dashboard():
     st.divider()
 
     st.subheader(
-        "Current Traceability Status"
+        "Confidence Distribution"
     )
 
-    st.info(
-        """
-        ✅ Requirements Linked: 5
+    confidence_counts = (
+        traceability_data[
+            "Confidence"
+        ].value_counts()
+    )
 
-        ✅ Modules Linked: 5
-
-        ✅ Test Cases Linked: 5
-
-        ✅ Traceability Coverage: 100%
-        """
+    st.bar_chart(
+        confidence_counts
     )
 
     st.divider()
 
     st.subheader(
-        "Planned Integration"
+        "Project Statistics"
     )
 
-    st.warning(
-        """
-        This dashboard currently uses
-        sample traceability data.
+    high_confidence = len(
+        traceability_data[
+            traceability_data[
+                "Confidence"
+            ] == "High"
+        ]
+    )
 
-        Once the Traceability Engine
-        (Person 1 module) is completed,
-        the dashboard will automatically
-        load mappings from trace_matrix.csv.
+    medium_confidence = len(
+        traceability_data[
+            traceability_data[
+                "Confidence"
+            ] == "Medium"
+        ]
+    )
+
+    low_confidence = len(
+        traceability_data[
+            traceability_data[
+                "Confidence"
+            ] == "Low"
+        ]
+    )
+
+    average_similarity = round(
+        traceability_data[
+            "Similarity"
+        ].mean(),
+        4
+    )
+
+    st.info(
+        f"""
+✅ Total Requirements: {total_requirements}
+
+✅ Total Design Modules: {total_modules}
+
+✅ Average Similarity Score: {average_similarity}
+
+✅ High Confidence Links: {high_confidence}
+
+✅ Medium Confidence Links: {medium_confidence}
+
+✅ Low Confidence Links: {low_confidence}
+"""
+    )
+
+    st.divider()
+
+    st.subheader(
+        "System Status"
+    )
+
+    st.success(
         """
+Traceability Engine: ACTIVE
+
+Transformer Model: all-MiniLM-L6-v2
+
+Similarity Method: Cosine Similarity
+
+Trace Matrix Generation: SUCCESSFUL
+"""
     )

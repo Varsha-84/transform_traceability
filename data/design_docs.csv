@@ -1,0 +1,10 @@
+design_document
+Authentication Service handles user login and email authentication
+Authentication Service handles OTP verification and user authentication
+Password Module allows users to reset forgotten passwords
+Notification Service sends email notifications to users
+User Management Module allows administrators to manage users
+Payment Gateway processes online payments securely
+Tracking Service stores and displays transaction history
+Notification Service sends SMS notifications
+Payment Gateway supports card and UPI transactions

@@ -146,6 +146,60 @@ def show_statistics_dashboard():
 
     st.divider()
 
+    # Traceability Statistics
+
+    st.subheader(
+        "Traceability Statistics"
+    )
+
+    try:
+
+        trace_df = pd.read_csv(
+            "outputs/trace_matrix.csv"
+        )
+
+        col1, col2, col3 = st.columns(3)
+
+        col1.metric(
+            "Requirements",
+            len(trace_df)
+        )
+
+        col2.metric(
+            "Average Similarity",
+            round(
+                trace_df[
+                    "Similarity"
+                ].mean(),
+                4
+            )
+        )
+
+        col3.metric(
+            "High Confidence Links",
+            len(
+                trace_df[
+                    trace_df[
+                        "Confidence"
+                    ] == "High"
+                ]
+            )
+        )
+
+        st.bar_chart(
+            trace_df[
+                "Confidence"
+            ].value_counts()
+        )
+
+    except Exception:
+
+        st.warning(
+            "Traceability statistics unavailable."
+        )
+
+    st.divider()
+
     # History Management
 
     st.subheader(
